@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Paper Bag Princess - Story & Game</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700;800&family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Varela+Round&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Assistant', sans-serif;
+        }
+        .story-text {
+            font-family: 'Playfair Display', Georgia, serif;
+            line-height: 1.8;
+        }
+        h1, h2, h3, .hebrew-font {
+            font-family: 'Varela Round', sans-serif;
+        }
+        /* print styles to keep layout clean on paper */
+        @media print {
+            body {
+                background: white;
+                color: black;
+                padding: 0;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-page-break {
+                page-break-before: always;
+            }
+            .story-container {
+                box-shadow: none !important;
+                border: none !important;
+                padding: 0 !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-amber-50/40 text-slate-800 min-h-screen pb-16">
+
+    <!-- Header Block (Hidden on print) -->
+    <header class="no-print bg-gradient-to-r from-amber-500 to-orange-500 text-white shadow-md mb-8">
+        <div class="max-w-5xl mx-auto px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div>
+                <h1 class="text-3xl font-extrabold flex items-center gap-3">
+                    <i class="fa-solid fa-book-open"></i>
+                    The Paper Bag Princess
+                </h1>
+                <p class="text-amber-100 text-sm md:text-base mt-1">קריאת הסיפור ומשחק מילים אינטראקטיבי לכיתה ז'</p>
+            </div>
+            <div class="flex gap-3">
+                <button onclick="window.print()" class="bg-white text-amber-600 hover:bg-amber-50 font-bold px-5 py-2.5 rounded-full shadow-md transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-print"></i>
+                    הדפסת הסיפור
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-6 grid grid-cols-1 gap-8">
+
+        <!-- Tab Navigation (Hidden on print) -->
+        <div class="no-print flex bg-slate-200/60 p-1.5 rounded-xl gap-2 w-full max-w-md mx-auto">
+            <button id="btn-story" onclick="switchTab('story')" class="flex-1 py-2.5 px-4 rounded-lg font-bold text-lg transition-all bg-white text-amber-600 shadow-sm">
+                <i class="fa-solid fa-book-open-reader ml-2"></i>הסיפור לקריאה
+            </button>
+            <button id="btn-quiz" onclick="switchTab('quiz')" class="flex-1 py-2.5 px-4 rounded-lg font-bold text-lg transition-all text-slate-600 hover:text-slate-900">
+                <i class="fa-solid fa-gamepad ml-2"></i>משחק המילים
+            </button>
+        </div>
+
+        <!-- Section 1: The Story Content -->
+        <div id="tab-story-content" class="story-container bg-white rounded-3xl p-8 md:p-12 shadow-sm border border-amber-100/50">
+            <!-- Header for printed version -->
+            <div class="hidden print:block text-center border-b pb-6 mb-8">
+                <h1 class="text-4xl font-extrabold text-amber-600">The Paper Bag Princess</h1>
+                <p class="text-slate-500 mt-2">Summer School Activity - Grade 7</p>
+            </div>
+
+            <div class="story-text text-xl text-slate-700 space-y-6 text-left" dir="ltr">
+                <p class="first-letter:text-5xl first-letter:font-bold first-letter:text-amber-500 first-letter:float-left first-letter:mr-3">
+                    <span class="font-bold text-slate-900">Elizabeth</span> was a beautiful princess. She lived in a castle and had expensive princess clothes. She was going to marry a prince named Ronald.
+                </p>
+                
+                <p>
+                    Unfortunately, a dragon <span class="bg-amber-100 px-1 rounded font-semibold text-slate-900 border-b-2 border-amber-400">smashed</span> her castle, burned all her clothes with his <span class="bg-amber-100 px-1 rounded font-semibold text-slate-900 border-b-2 border-amber-400">fiery breath</span>, and carried prince Ronald off.
+                </p>
+                
+                <p>
+                    Elizabeth decided to <span class="bg-amber-100 px-1 rounded font-semibold text-slate-900 border-b-2 border-amber-400">chase</span> the dragon and get Ronald back. She looked everywhere for something to wear, but the only thing she could find that was not burned was a <span class="bg-amber-100 px-1 rounded font-semibold text-slate-900 border-b-2 border-amber-400">paper bag</span>. So, she put on the paper bag and followed the dragon.
+                </p>
+                
+                <p>
+                    She tracked the dragon to a cave. Elizabeth knocked on the door. The dragon stuck his nose out and said, "Well, a princess! I love to eat princesses, but I have already eaten a whole castle today. Come back tomorrow." He <span class="bg-amber-100 px-1 rounded font-semibold text-slate-900 border-b-2 border-amber-400">slammed</span> the door so fast that Elizabeth almost caught her nose.
+                </p>
+                
+                <p>
+                    Elizabeth knocked again. The dragon opened the door. Elizabeth said, "Is it true that you are the smartest and <span class="bg-amber-100 px-1 rounded font-semibold text-slate-900 border-b-2 border-amber-400">fiercest</span> dragon in the whole world?"
+                    <br>
+                    "Yes," said the dragon.
+                    <br>
+                    "Is it true," said Elizabeth, "that you can burn up ten forests with your fiery breath?"
+                    <br>
+                    "Yes," said the dragon, and he took a huge breath and breathed out so much fire that he burned up fifty forests!
+                </p>
+                
+                <p>
+                    Elizabeth said, "Dragon, is it true that you can fly around the world in just ten seconds?"
+                    <br>
+                    "Yes," said the dragon, and he jumped up and flew all the way around the world in just ten seconds. He was very tired when he got back, but Elizabeth shouted, "Fantastic! Do it again!"
+                </p>
+                
+                <p>
+                    So the dragon jumped up and flew around the world in twenty seconds. When he got back, he was too tired to speak. He lay down and went straight to sleep.
+                </p>
+                
+                <p>
+                    Elizabeth walked right into the cave and found Prince Ronald. Ronald looked at her and said, "Elizabeth, you are a mess! You smell like <span class="bg-amber-100 px-1 rounded font-semibold text-slate-900 border-b-2 border-amber-400">ashes</span>, your hair is all <span class="bg-amber-100 px-1 rounded font-semibold text-slate-900 border-b-2 border-amber-400">tangled</span>, and you are wearing an old dirty paper bag. Come back when you are dressed like a real princess."
+                </p>
+                
+                <p>
+                    "Ronald," said Elizabeth, "your clothes are really pretty and your hair is very <span class="bg-amber-100 px-1 rounded font-semibold text-slate-900 border-b-2 border-amber-400">neat</span>. You look like a real prince, but you are a <span class="bg-amber-100 px-1 rounded font-semibold text-slate-900 border-b-2 border-amber-400">toad</span>."
+                </p>
+                
+                <p class="font-bold text-amber-600 italic">
+                    And they didn't get married after all.
+                </p>
+            </div>
+        </div>
+
+        <!-- Section 2: Interactive Quiz Content (Wordwall-like) -->
+        <div id="tab-quiz-content" class="no-print hidden bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-slate-100">
+            <div class="text-center mb-6">
+                <span class="bg-amber-100 text-amber-800 px-4 py-1.5 rounded-full font-bold text-sm tracking-wide">חידון מילים דינמי</span>
+                <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 mt-3">פיצוח מילות הסיפור</h2>
+                <p class="text-slate-500 mt-1">בחרו את התשובה הנכונה וקבלו משוב מיידי עם הסברים!</p>
+            </div>
+
+            <!-- Quiz Play Area -->
+            <div id="quiz-area" class="max-w-2xl mx-auto bg-slate-50 rounded-2xl p-6 border border-slate-200/60">
+                <!-- Progress Header -->
+                <div class="flex justify-between items-center mb-6">
+                    <span id="question-counter" class="text-slate-500 font-semibold text-lg">שאלה 1 מתוך 10</span>
+                    <span id="score-display" class="bg-emerald-100 text-emerald-800 font-bold px-3 py-1 rounded-lg">ניקוד: 0</span>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="w-full bg-slate-200 h-2.5 rounded-full mb-6 overflow-hidden">
+                    <div id="progress-bar" class="bg-amber-500 h-full transition-all duration-300" style="width: 10%;"></div>
+                </div>
+
+                <!-- Question Title -->
+                <div class="mb-6">
+                    <h3 id="question-text" class="text-xl font-bold text-slate-900 text-left" dir="ltr">Loading question...</h3>
+                </div>
+
+                <!-- Options -->
+                <div id="options-container" class="space-y-3">
+                    <!-- Dynamic Options -->
+                </div>
+
+                <!-- Feedback / Explanation Box (Hidden initially) -->
+                <div id="feedback-box" class="hidden mt-6 p-4 rounded-xl text-lg leading-relaxed border transition-all duration-300">
+                    <div class="flex items-center gap-3 mb-2">
+                        <span id="feedback-icon" class="text-2xl"></span>
+                        <h4 id="feedback-title" class="font-bold text-xl">פידבק</h4>
+                    </div>
+                    <p id="feedback-desc" class="text-slate-700"></p>
+                </div>
+
+                <!-- Next Button Container -->
+                <div class="flex justify-end mt-6">
+                    <button id="next-btn" onclick="nextQuestion()" class="hidden bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-bold px-6 py-3 rounded-xl shadow-md transition-all items-center gap-2">
+                        השאלה הבאה
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quiz Results Screen (Hidden initially) -->
+            <div id="result-screen" class="hidden text-center py-12 max-w-xl mx-auto">
+                <div class="text-6xl text-amber-500 mb-6">
+                    <i class="fa-solid fa-trophy animate-bounce"></i>
+                </div>
+                <h3 class="text-3xl font-extrabold text-slate-900 mb-2">כל הכבוד! סיימתם את המשחק!</h3>
+                <p class="text-slate-500 text-lg mb-6">התקדמתם משמעותית בהבנת אוצר המילים של הסיפור.</p>
+                
+                <div class="bg-amber-50 border border-amber-200 rounded-2xl p-6 mb-8">
+                    <span class="text-slate-600 text-lg font-semibold block mb-2">הציון הסופי שלכם:</span>
+                    <span id="final-score" class="text-5xl font-black text-amber-600">0 / 100</span>
+                </div>
+
+                <button onclick="restartQuiz()" class="bg-slate-900 text-white hover:bg-slate-800 font-bold px-8 py-3.5 rounded-xl shadow-md transition-all inline-flex items-center gap-2">
+                    <i class="fa-solid fa-rotate-left"></i>
+                    שחקו שוב
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        // Tab switching logic
+        function switchTab(tab) {
+            const btnStory = document.getElementById('btn-story');
+            const btnQuiz = document.getElementById('btn-quiz');
+            const contentStory = document.getElementById('tab-story-content');
+            const contentQuiz = document.getElementById('tab-quiz-content');
+
+            if (tab === 'story') {
+                btnStory.className = "flex-1 py-2.5 px-4 rounded-lg font-bold text-lg transition-all bg-white text-amber-600 shadow-sm";
+                btnQuiz.className = "flex-1 py-2.5 px-4 rounded-lg font-bold text-lg transition-all text-slate-600 hover:text-slate-900";
+                contentStory.classList.remove('hidden');
+                contentQuiz.classList.add('hidden');
+            } else {
+                btnQuiz.className = "flex-1 py-2.5 px-4 rounded-lg font-bold text-lg transition-all bg-white text-amber-600 shadow-sm";
+                btnStory.className = "flex-1 py-2.5 px-4 rounded-lg font-bold text-lg transition-all text-slate-600 hover:text-slate-900";
+                contentQuiz.classList.remove('hidden');
+                contentStory.classList.add('hidden');
+                initQuiz();
+            }
+        }
+
+        // Quiz State & Questions
+        const questions = [
+            {
+                question: "What is the meaning of the word 'Smashed' in the sentence: 'A dragon smashed her castle'?",
+                options: [
+                    { text: "הרס לחלוטין / ריסק", isCorrect: true, rationale: "המילה smashed מתארת פעולה כוחנית של שבירה או ריסוק." },
+                    { text: "בנה מחדש", isCorrect: false, rationale: "זוהי המשמעות ההפוכה, הדרקון הרס ולא בנה." },
+                    { text: "צבע וקישט", isCorrect: false, rationale: "אין קשר לצביעה, המילה מתארת פגיעה פיזית קשה." },
+                    { text: "ביקר לראשונה", isCorrect: false, rationale: "ביקור הוא אקט נייטרלי או חיובי, לא הריסה." }
+                ]
+            },
+            {
+                question: "What does 'Fiery breath' refer to when talking about a dragon?",
+                options: [
+                    { text: "נשימה קרה כקרח", isCorrect: false, rationale: "המילה fiery מגיעה מהמילה fire (אש)." },
+                    { text: "נשימת אש לוהטת", isCorrect: true, rationale: "פירוש המילה fiery הוא מלא באש, חם מאוד." },
+                    { text: "לחישה שקטה וסודית", isCorrect: false, rationale: "אין קשר ללחישות, היא מתארת להבות שיורקות אש." },
+                    { text: "ריח פה לא נעים", isCorrect: false, rationale: "המילה מדגישה את האש והחום ולא את הריח." }
+                ]
+            },
+            {
+                question: "What did Elizabeth wear instead of clothes? A 'Paper bag'. What is it?",
+                options: [
+                    { text: "שמלת משי קסומה", isCorrect: false, rationale: "כל שמלותיה נשרפו, ולכן היא לא מצאה משי." },
+                    { text: "שקית נייר פשוטה", isCorrect: true, rationale: "הדבר היחיד שלא נשרף היה שקית נייר (כמו שקית מכולת חומה)." },
+                    { text: "שריון אבירים ממתכת", isCorrect: false, rationale: "היא מצאה משהו פשוט מנייר ולא ממתכת." },
+                    { text: "גלימת צמר מלכותית", isCorrect: false, rationale: "כל הבגדים היקרים נשרפו באש." }
+                ]
+            },
+            {
+                question: "The dragon 'Slammed' the door. What does 'Slammed' mean?",
+                options: [
+                    { text: "פתח לרווחה בשמחה", isCorrect: false, rationale: "זהו ההפך הגמור." },
+                    { text: "טרק את הדלת בכוח", isCorrect: true, rationale: "To slam a door פירושו לסגור את הדלת במהירות ובעוצמה רבה." },
+                    { text: "נעל באמצעות מפתח", isCorrect: false, rationale: "הסיפור מדגיש את המהירות והרעש של הטריקה, לא מפתח." },
+                    { text: "הזמין אותה להיכנס", isCorrect: false, rationale: "הדרקון רצה להיפטר ממנה ולכן טרק את הדלת." }
+                ]
+            },
+            {
+                question: "Elizabeth called the dragon 'Fiercest'. What is the meaning of 'Fierce'?",
+                options: [
+                    { text: "הכי פראי, עז ואכזרי", isCorrect: true, rationale: "Fierce מתאר עוצמה פראית, אכזריות או סכנה." },
+                    { text: "חמוד וידידותי ביותר", isCorrect: false, rationale: "דרקון שיורק אש אינו מתואר כידידותי." },
+                    { text: "עצלן ואיטי במיוחד", isCorrect: false, rationale: "הדרקון חזק ומהיר, לא עצלן." },
+                    { text: "פחדן שבורח מקרבות", isCorrect: false, rationale: "הדרקון בטוח בעוצמתו ואינו מפחד." }
+                ]
+            },
+            {
+                question: "What are 'Ashes' in the sentence: 'You smell like ashes'?",
+                options: [
+                    { text: "בושם צרפתי יקר", isCorrect: false, rationale: "רונלד העליב אותה, הוא לא החמיא לריח שלה." },
+                    { text: "פרחים רעננים", isCorrect: false, rationale: "פרחים מריחים נהדר, היא הריחה כמו שריפה." },
+                    { text: "אפר (של מדורה או שריפה)", isCorrect: true, rationale: "Ashes הם השאריות האפורות שנותרו לאחר שבגדים או עצים נשרפו." },
+                    { text: "ריח של סבון חדש", isCorrect: false, rationale: "אם הייתה מריחה מסבון, רונלד לא היה מתלונן." }
+                ]
+            },
+            {
+                question: "Ronald told Elizabeth her hair is 'Tangled'. What does 'Tangled' mean?",
+                options: [
+                    { text: "מסורק וישר לחלוטין", isCorrect: false, rationale: "זהו המצב האידיאלי, אך שיערה של אליזבת היה מבולגן." },
+                    { text: "קשרים ומסובך/מבולגן מאד", isCorrect: true, rationale: "Tangled מתאר שיער שלא סורק והסתבך בקשרים." },
+                    { text: "קצוץ וקצר מאוד", isCorrect: false, rationale: "השיער שלה פשוט היה פרוע ומלא קשרים, לא קצר." },
+                    { text: "צבוע בגוונים בהירים", isCorrect: false, rationale: "המילה אינה מתארת צבע אלא סדר." }
+                ]
+            },
+            {
+                question: "Elizabeth tells Ronald that his hair is very 'Neat'. What does 'Neat' mean?",
+                options: [
+                    { text: "מלוכלך ומלא בבוץ", isCorrect: false, rationale: "רונלד ישב בבטחה ולא התלכלך, בניגוד לאליזבת." },
+                    { text: "מסודר, נקי ומטופח", isCorrect: true, rationale: "Neat פירושו נקי, מאורגן ומסודר היטב." },
+                    { text: "ארוך ופרוע כמו של אריה", isCorrect: false, rationale: "זהו ההפך מנקי ומסודר." },
+                    { text: "רטוב מגשם", isCorrect: false, rationale: "הוא ישב במערה, לא נרטב." }
+                ]
+            },
+            {
+                question: "What animal is a 'Toad' in the sentence: 'You look like a real prince, but you are a toad'?",
+                options: [
+                    { text: "נשר מרשים בשמיים", isCorrect: false, rationale: "נשר הוא בעל חיים מכובד, אליזבת רצתה להעליב אותו." },
+                    { text: "קרפדה / צפרדע מכוערת", isCorrect: true, rationale: "Toad הוא קרפדה. אליזבת אומרת שאף שחיצונית הוא נראה נסיך, פנימית הוא מכוער ואנוכי." },
+                    { text: "אריה אמיץ ורב עוצמה", isCorrect: false, rationale: "התנהגותו של רונלד הייתה הכל חוץ מאמיצה או אצילית." },
+                    { text: "סוס אבירים לבן", isCorrect: false, rationale: "סוס הוא חיה חיובית ואהובה, קרפדה פחות." }
+                ]
+            },
+            {
+                question: "What is the meaning of 'To chase' in the sentence: 'Elizabeth decided to chase the dragon'?",
+                options: [
+                    { text: "לברוח מהמקום מהר ככל האפשר", isCorrect: false, rationale: "היא הייתה אמיצה ויצאה בעקבות הדרקון." },
+                    { text: "לרדוף אחריו / לעקוב אחריו", isCorrect: true, rationale: "To chase פירושו לרוץ או לרדוף אחרי משהו כדי להשיגו." },
+                    { text: "להילחם בו בחרבות ומגינים", isCorrect: false, rationale: "היא לא נלחמה פיזית, אלא עקבה ורדפה אחריו." },
+                    { text: "להתחבא ממנו עמוק ביער", isCorrect: false, rationale: "היא חיפשה אותו במכוון כדי להציל את רונלד." }
+                ]
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let answered = false;
+
+        function initQuiz() {
+            currentQuestionIndex = 0;
+            score = 0;
+            answered = false;
+            document.getElementById('quiz-area').classList.remove('hidden');
+            document.getElementById('result-screen').classList.add('hidden');
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            answered = false;
+            const q = questions[currentQuestionIndex];
+            
+            // Progress Update
+            document.getElementById('question-counter').textContent = `שאלה ${currentQuestionIndex + 1} מתוך ${questions.length}`;
+            document.getElementById('score-display').textContent = `ניקוד: ${score}`;
+            document.getElementById('progress-bar').style.width = `${((currentQuestionIndex + 1) / questions.length) * 100}%`;
+            
+            // Question Text
+            document.getElementById('question-text').textContent = q.question;
+            
+            // Options Container
+            const optContainer = document.getElementById('options-container');
+            optContainer.innerHTML = '';
+            
+            q.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "w-full text-right p-4 rounded-xl bg-white hover:bg-amber-50 border border-slate-200 text-lg transition-all flex items-center justify-between group";
+                btn.innerHTML = `
+                    <span class="text-slate-800 font-medium">${opt.text}</span>
+                    <span class="text-slate-300 group-hover:text-amber-500 transition-colors text-xl"><i class="fa-regular fa-circle"></i></span>
+                `;
+                btn.onclick = () => selectOption(idx, btn);
+                optContainer.appendChild(btn);
+            });
+            
+            // Hide Feedback & Next Button
+            document.getElementById('feedback-box').className = "hidden";
+            document.getElementById('next-btn').className = "hidden";
+        }
+
+        function selectOption(index, buttonElement) {
+            if (answered) return;
+            answered = true;
+            
+            const q = questions[currentQuestionIndex];
+            const selectedOpt = q.options[index];
+            const buttons = document.getElementById('options-container').children;
+            
+            // Highlight Correct / Incorrect
+            if (selectedOpt.isCorrect) {
+                score += 10;
+                buttonElement.className = "w-full text-right p-4 rounded-xl bg-emerald-50 border-2 border-emerald-500 text-lg transition-all flex items-center justify-between text-emerald-900";
+                buttonElement.querySelector('i').className = "fa-solid fa-circle-check text-emerald-500 text-xl";
+                
+                showFeedback(true, "כל הכבוד! נכון מאד", selectedOpt.rationale);
+            } else {
+                buttonElement.className = "w-full text-right p-4 rounded-xl bg-rose-50 border-2 border-rose-500 text-lg transition-all flex items-center justify-between text-rose-900";
+                buttonElement.querySelector('i').className = "fa-solid fa-circle-xmark text-rose-500 text-xl";
+                
+                // Highlight the correct one
+                q.options.forEach((opt, idx) => {
+                    if (opt.isCorrect) {
+                        buttons[idx].className = "w-full text-right p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-lg transition-all flex items-center justify-between text-emerald-800";
+                        buttons[idx].querySelector('i').className = "fa-solid fa-circle-check text-emerald-500 text-xl";
+                    }
+                });
+                
+                showFeedback(false, "אופס, לא מדויק", selectedOpt.rationale);
+            }
+            
+            document.getElementById('score-display').textContent = `ניקוד: ${score}`;
+            
+            // Show Next Button
+            const nextBtn = document.getElementById('next-btn');
+            nextBtn.className = "bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-bold px-6 py-3 rounded-xl shadow-md transition-all flex items-center gap-2";
+            if (currentQuestionIndex === questions.length - 1) {
+                nextBtn.innerHTML = `סיום משחק <i class="fa-solid fa-flag-checkered"></i>`;
+            } else {
+                nextBtn.innerHTML = `השאלה הבאה <i class="fa-solid fa-arrow-left"></i>`;
+            }
+        }
+
+        function showFeedback(isCorrect, title, desc) {
+            const fBox = document.getElementById('feedback-box');
+            const fIcon = document.getElementById('feedback-icon');
+            const fTitle = document.getElementById('feedback-title');
+            const fDesc = document.getElementById('feedback-desc');
+            
+            fBox.classList.remove('hidden');
+            if (isCorrect) {
+                fBox.className = "mt-6 p-4 rounded-xl text-lg leading-relaxed border border-emerald-200 bg-emerald-50/50 text-emerald-900";
+                fIcon.className = "fa-solid fa-circle-check text-emerald-500 text-2xl";
+            } else {
+                fBox.className = "mt-6 p-4 rounded-xl text-lg leading-relaxed border border-rose-200 bg-rose-50/50 text-rose-900";
+                fIcon.className = "fa-solid fa-circle-xmark text-rose-500 text-2xl";
+            }
+            fTitle.textContent = title;
+            fDesc.textContent = desc;
+        }
+
+        function nextQuestion() {
+            if (currentQuestionIndex < questions.length - 1) {
+                currentQuestionIndex++;
+                loadQuestion();
+            } else {
+                // Show Result Screen
+                document.getElementById('quiz-area').classList.add('hidden');
+                document.getElementById('result-screen').classList.remove('hidden');
+                document.getElementById('final-score').textContent = `${score} / 100`;
+            }
+        }
+
+        function restartQuiz() {
+            initQuiz();
+        }
+    </script>
+</body>
+</html>

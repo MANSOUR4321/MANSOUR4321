@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proverb Sentence Quest - משחק פתגמים אינטראקטיבי מהיר</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700;800&family=Varela+Round&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Assistant', sans-serif;
+        }
+        h1, h2, h3, h4, .headline-font {
+            font-family: 'Varela Round', sans-serif;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .floating-icon {
+            animation: float 3s ease-in-out infinite;
+        }
+        /* Snappy progress bar transition */
+        .fast-transition {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50 text-slate-800 min-h-screen pb-16">
+
+    <!-- Header (Hidden on print) -->
+    <header class="bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-xl mb-8 no-print">
+        <div class="max-w-5xl mx-auto px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+                <div class="bg-white/20 p-3 rounded-2xl floating-icon">
+                    <i class="fa-solid fa-wand-magic-sparkles text-3xl text-amber-300"></i>
+                </div>
+                <div>
+                    <h1 class="text-3xl font-extrabold">Proverb Sentence Quest</h1>
+                    <p class="text-indigo-100 text-sm md:text-base mt-1">אתגר משפטי הפתגמים המהיר לכיתה ז'</p>
+                </div>
+            </div>
+            <div class="flex gap-3">
+                <button onclick="window.print()" class="bg-white/10 hover:bg-white/20 text-white border border-white/30 font-bold px-5 py-2.5 rounded-full transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-print"></i>
+                    גרסה להדפסה
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-6">
+
+        <!-- Game Box -->
+        <div id="game-container" class="bg-white rounded-3xl p-6 md:p-10 shadow-xl border border-purple-100/80">
+            
+            <!-- Welcome Screen -->
+            <div id="welcome-screen" class="text-center py-4">
+                <div class="text-6xl text-indigo-500 mb-4 floating-icon">
+                    <i class="fa-solid fa-bolt text-amber-400"></i>
+                </div>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 mb-4">אתגר משפטי הפתגמים המהיר!</h2>
+                <p class="text-slate-600 text-lg max-w-xl mx-auto mb-8 leading-relaxed">
+                    בחר את הגדרות המשחק כדי להתאים לקצב של הכיתה שלכם:
+                </p>
+
+                <!-- GAME CONFIGURATION BOX -->
+                <div class="max-w-md mx-auto bg-slate-50 p-6 rounded-2xl border border-slate-200/60 mb-8 space-y-6 text-right">
+                    <!-- Game Length -->
+                    <div>
+                        <label class="block text-slate-700 font-bold mb-3 text-base flex items-center gap-2">
+                            <i class="fa-solid fa-list-ol text-indigo-500"></i>
+                            בחר את אורך המשחק:
+                        </label>
+                        <div class="grid grid-cols-2 gap-3">
+                            <button onclick="setGameLength(5)" id="length-5-btn" class="w-full py-3 rounded-xl font-bold border-2 border-indigo-500 bg-indigo-50 text-indigo-700 transition-all text-center">
+                                משחק מהיר (5 שאלות) ⚡
+                            </button>
+                            <button onclick="setGameLength(10)" id="length-10-btn" class="w-full py-3 rounded-xl font-bold border-2 border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition-all text-center">
+                                משחק מלא (10 שאלות) 🏆
+                            </button>
+                        </div>
+                    </div>
+
+                    <hr class="border-slate-200">
+
+                    <!-- Auto Advance Switch -->
+                    <div class="flex items-center justify-between bg-white p-3 rounded-xl border border-slate-100">
+                        <div class="flex flex-col">
+                            <span class="text-slate-800 font-bold text-sm">מעבר אוטומטי מהיר</span>
+                            <span class="text-slate-400 text-xs">מעבר לשאלה הבאה תוך 3 שניות</span>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" id="auto-advance-check" checked class="sr-only peer">
+                            <div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-600"></div>
+                        </label>
+                    </div>
+                </div>
+
+                <button onclick="startGame()" class="bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-bold text-xl px-12 py-4 rounded-2xl shadow-lg transition-all transform hover:scale-105 inline-flex items-center gap-3">
+                    התחל משחק מהיר!
+                    <i class="fa-solid fa-play"></i>
+                </button>
+            </div>
+
+            <!-- Quiz Play Area (Hidden initially) -->
+            <div id="quiz-area" class="hidden">
+                <!-- Progress Header -->
+                <div class="flex justify-between items-center mb-6">
+                    <span id="question-counter" class="text-indigo-600 font-bold text-lg">שאלה 1 מתוך 5</span>
+                    <span id="score-display" class="bg-indigo-100 text-indigo-800 font-extrabold px-4 py-1.5 rounded-full shadow-sm text-sm md:text-base">
+                        <i class="fa-solid fa-star text-amber-500 ml-1"></i>
+                        ניקוד: 0
+                    </span>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="w-full bg-slate-100 h-3 rounded-full mb-8 overflow-hidden border border-slate-200/50">
+                    <div id="progress-bar" class="bg-gradient-to-r from-indigo-500 to-purple-500 h-full fast-transition" style="width: 0%;"></div>
+                </div>
+
+                <!-- Scenario / Question context box -->
+                <div id="context-container" class="hidden mb-6 bg-indigo-50/50 border border-indigo-100 p-5 rounded-2xl text-right">
+                    <span class="text-xs font-bold text-indigo-500 uppercase tracking-wider block mb-1">סיטואציה מהחיים:</span>
+                    <p id="context-text" class="text-lg text-slate-700 font-medium leading-relaxed"></p>
+                </div>
+
+                <!-- Main Question Title -->
+                <div class="mb-8 text-center sm:text-right">
+                    <span id="question-type-badge" class="bg-purple-100 text-purple-800 text-xs font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">סוג משימה</span>
+                    <h3 id="question-text" class="text-xl md:text-2xl font-extrabold text-slate-900 mt-3" dir="auto">Loading question...</h3>
+                </div>
+
+                <!-- Options Grid -->
+                <div id="options-container" class="grid grid-cols-1 gap-4">
+                    <!-- Dynamic Options will be loaded here -->
+                </div>
+
+                <!-- Feedback & Explanation Box -->
+                <div id="feedback-box" class="hidden mt-8 p-5 rounded-2xl text-lg leading-relaxed border-2 transition-all duration-300 relative">
+                    <div class="flex items-center gap-3 mb-2">
+                        <span id="feedback-icon" class="text-2xl"></span>
+                        <h4 id="feedback-title" class="font-extrabold text-xl">פידבק</h4>
+                    </div>
+                    <p id="feedback-desc" class="text-slate-700"></p>
+                    
+                    <!-- Auto Advance Countdown bar if enabled -->
+                    <div id="countdown-container" class="hidden mt-4 pt-2 border-t border-slate-200">
+                        <div class="flex justify-between text-xs text-slate-500 mb-1">
+                            <span>מעבר אוטומטי לשאלה הבאה...</span>
+                            <span id="countdown-seconds">3 שניות</span>
+                        </div>
+                        <div class="w-full bg-slate-200 h-1 rounded-full overflow-hidden">
+                            <div id="countdown-bar" class="bg-indigo-500 h-full w-full transition-all duration-[3000ms] linear"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Next Button -->
+                <div class="flex justify-end mt-8">
+                    <button id="next-btn" onclick="nextQuestion()" class="hidden bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-bold text-lg px-8 py-3.5 rounded-xl shadow-md transition-all flex items-center gap-2">
+                        השאלה הבאה
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quiz Results Screen (Hidden initially) -->
+            <div id="result-screen" class="hidden text-center py-10 max-w-xl mx-auto">
+                <div class="text-7xl text-amber-500 mb-6 floating-icon">
+                    <i class="fa-solid fa-trophy"></i>
+                </div>
+                <h3 class="text-3xl font-extrabold text-slate-900 mb-2">סיימתם את מסע הפתגמים!</h3>
+                <p class="text-slate-500 text-lg mb-8">כל הכבוד על ההתמדה והלמידה של משפטי המפתח באנגלית.</p>
+                
+                <div class="bg-indigo-50 border border-indigo-150 rounded-2xl p-6 mb-8 shadow-inner">
+                    <span class="text-slate-600 text-lg font-bold block mb-2">הציון הסופי שלכם:</span>
+                    <span id="final-score" class="text-6xl font-black text-indigo-600">0 / 100</span>
+                    <div id="score-comment" class="text-slate-700 font-semibold mt-4">מצוין!</div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <button onclick="restartQuiz()" class="bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-bold px-8 py-4 rounded-xl shadow-md transition-all inline-flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-rotate-left"></i>
+                        לשחק שוב
+                    </button>
+                    <button onclick="window.print()" class="bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold px-8 py-4 rounded-xl shadow-sm transition-all inline-flex items-center justify-center gap-2 border border-slate-300">
+                        <i class="fa-solid fa-print"></i>
+                        הדפס תוצאות ומחוון
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Printable Scorecard / Key (Only visible when printing) -->
+        <section class="hidden print:block bg-white p-8 rounded-2xl border border-slate-300 mt-8">
+            <h2 class="text-2xl font-bold border-b pb-4 mb-6 text-slate-900">🔑 מחוון ורשימת הפתגמים המלאה של המשחק</h2>
+            <table class="w-full text-right border-collapse">
+                <thead>
+                    <tr class="border-b-2 border-slate-300 text-slate-600 font-bold">
+                        <th class="pb-3 text-right pl-4">הפתגם באנגלית</th>
+                        <th class="pb-3 text-right">הפירוש והמשמעות בעברית</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 text-slate-800 text-base">
+                    <tr>
+                        <td class="py-3 font-bold pl-4" dir="ltr">United we stand, divided we fall</td>
+                        <td class="py-3">מאוחדים נעמוד, מפולגים ניפול (כוחנו באחדותנו).</td>
+                    </tr>
+                    <tr>
+                        <td class="py-3 font-bold pl-4" dir="ltr">Rome wasn't built in a day</td>
+                        <td class="py-3">רומא לא נבנתה ביום אחד (דברים גדולים דורשים זמן וסבלנות).</td>
+                    </tr>
+                    <tr>
+                        <td class="py-3 font-bold pl-4" dir="ltr">Every mistake is a lesson</td>
+                        <td class="py-3">כל טעות היא שיעור (לומדים משגיאות).</td>
+                    </tr>
+                    <tr>
+                        <td class="py-3 font-bold pl-4" dir="ltr">The early bird catches the worm</td>
+                        <td class="py-3">הציפור שמקדימה קום תופסת את התולעת (מי שמקדים מצליח).</td>
+                    </tr>
+                    <tr>
+                        <td class="py-3 font-bold pl-4" dir="ltr">Better late than never</td>
+                        <td class="py-3">מוטב מאוחר מאשר אף פעם לא.</td>
+                    </tr>
+                    <tr>
+                        <td class="py-3 font-bold pl-4" dir="ltr">You reap what you sow</td>
+                        <td class="py-3">מה שזורעים, קוצרים (התוצאות הן בהתאם להשקעה).</td>
+                    </tr>
+                    <tr>
+                        <td class="py-3 font-bold pl-4" dir="ltr">Knowledge is power</td>
+                        <td class="py-3">ידע הוא כוח.</td>
+                    </tr>
+                    <tr>
+                        <td class="py-3 font-bold pl-4" dir="ltr">A journey of a thousand miles begins with a single step</td>
+                        <td class="py-3">מסע של אלף מיילים מתחיל בצעד אחד (צריך פשוט להתחיל).</td>
+                    </tr>
+                    <tr>
+                        <td class="py-3 font-bold pl-4" dir="ltr">Honesty is the best policy</td>
+                        <td class="py-3">היושר הוא המדיניות הטובה ביותר (תמיד עדיף לומר אמת).</td>
+                    </tr>
+                    <tr>
+                        <td class="py-3 font-bold pl-4" dir="ltr">Actions speak louder than words</td>
+                        <td class="py-3">מעשים מדברים חזק יותר ממילים (המעשה קובע, לא הדיבורים).</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center text-slate-400 mt-12 text-sm no-print">
+        <p>נוצר עבור פעילויות סאמר סקול לכיתה ז' • אנגלית בכיף</p>
+    </footer>
+
+    <script>
+        // Questions Database
+        const rawQuestions = [
+            {
+                type: "השלמת משפט פתגם",
+                question: "Complete the proverb: \"United we stand, ________ we fall.\"",
+                options: [
+                    { text: "divided", isCorrect: true, rationale: "נכון מאוד! divided פירושו 'מפולגים'. אם נתאחד נעמוד, אם נתפלג ניפול." },
+                    { text: "together", isCorrect: false, rationale: "לא מדויק. together פירושו 'ביחד', הפתגם מדבר על פיצול (divided)." },
+                    { text: "separated", isCorrect: false, rationale: "מילה דומה במשמעות, אך בפתגם המקורי משתמשים במילה המדויקת divided." },
+                    { text: "happily", isCorrect: false, rationale: "לא קשור למשמעות הפתגם." }
+                ]
+            },
+            {
+                type: "תרגום משפט",
+                question: "What is the Hebrew translation of: \"Rome wasn't built in a day\"?",
+                options: [
+                    { text: "רומא לא נבנתה ביום אחד", isCorrect: true, rationale: "בדיוק! המשמעות היא שדברים גדולים וחשובים דורשים זמן וסבלנות." },
+                    { text: "רומא היא עיר עתיקה מאוד", isCorrect: false, rationale: "זה נכון היסטורית, אבל זה לא התרגום של הפתגם." },
+                    { text: "אל תבנה על רומא ביום אחד", isCorrect: false, rationale: "תרגום שגוי ומבלבל של המילה built." },
+                    { text: "איטליה לא נבנתה במהירות", isCorrect: false, rationale: "הפתגם מדבר ספציפית על רומא (Rome)." }
+                ]
+            },
+            {
+                type: "התאמת סיטואציה",
+                context: "דני נכשל במבחן באנגלית כי הוא לא למד מספיק, אבל הוא ישב עם המורה, הבין את הטעויות שלו ובמבחן הבא קיבל 95.",
+                question: "איזה פתגם הכי מתאים לסיטואציה של דני?",
+                options: [
+                    { text: "Every mistake is a lesson", isCorrect: true, rationale: "מעולה! 'כל טעות היא שיעור' – דני למד מהטעויות שלו והשתפר להבא." },
+                    { text: "The early bird catches the worm", isCorrect: false, rationale: "הציפור שמקדימה לא קשורה כאן, כי המקרה מתמקד בלמידה מטעויות." },
+                    { text: "Honesty is the best policy", isCorrect: false, rationale: "אין כאן עניין של אמירת אמת או שקר." },
+                    { text: "Better late than never", isCorrect: false, rationale: "דני לא איחר לעשות משהו, אלא למד משגיאה." }
+                ]
+            },
+            {
+                type: "השלמת משפט פתגם",
+                question: "Complete the proverb: \"The early bird catches the ________.\"",
+                options: [
+                    { text: "worm", isCorrect: true, rationale: "מצוין! worm היא תולעת. הציפור שקמה מוקדם תופסת את התולעת (מי שמקדים - מצליח)." },
+                    { text: "butterfly", isCorrect: false, rationale: "ציפורים אולי אוהבות פרפרים, אך בפתגם המסורתי זו תמיד תולעת (worm)." },
+                    { text: "bread", isCorrect: false, rationale: "לחם הוא לא התשובה הנכונה בפתגם המקורי." },
+                    { text: "fly", isCorrect: false, rationale: "לא נכון, המילה הנכונה היא worm." }
+                ]
+            },
+            {
+                type: "תרגום משפט",
+                question: "What is the Hebrew translation of: \"Better late than never\"?",
+                options: [
+                    { text: "מוטב מאוחר מאשר אף פעם לא", isCorrect: true, rationale: "נכון מאוד! עדיף לעשות משהו באיחור מאשר לא לעשות אותו בכלל." },
+                    { text: "טוב להגיע מוקדם מאשר לא להגיע", isCorrect: false, rationale: "זה הגיוני, אך התרגום המילולי והפתגמי המדויק מדבר על 'מאוחר' (late)." },
+                    { text: "עדיף לעולם לא לאחר", isCorrect: false, rationale: "לא מדויק. הפתגם אומר שאם כבר קרה ואיחרת, זה עדיין עדיף מאשר לוותר לחלוטין." },
+                    { text: "הזמן טס כשנהנים", isCorrect: false, rationale: "זה פתגם אחר לגמרי באנגלית (Time flies when you're having fun)." }
+                ]
+            },
+            {
+                type: "התאמת סיטואציה",
+                context: "נועה החליטה ללמוד תכנות מחשבים. היא קראה המון ספרים, למדה שפות קוד חדשות ובסוף הצליחה לבנות אפליקציה מדהימה בעצמה.",
+                question: "איזה פתגם מתאר את הכוח שנועה השיגה בעזרת הידע שלה?",
+                options: [
+                    { text: "Knowledge is power", isCorrect: true, rationale: "מדהים! 'ידע הוא כוח'. הלמידה והידע של נועה נתנו לה את הכוח ליצור אפליקציה." },
+                    { text: "Rome wasn't built in a day", isCorrect: false, rationale: "אמנם פיתוח אפליקציה דורש זמן, אך הדגש בסיטואציה הוא על רכישת הידע ככלי להצלחה." },
+                    { text: "You reap what you sow", isCorrect: false, rationale: "קרוב, אך 'ידע הוא כוח' הוא המתאים ביותר לתהליך הלמידה והעצמה העצמית." },
+                    { text: "Actions speak louder than words", isCorrect: false, rationale: "אין כאן ניגוד בין דיבורים למעשים." }
+                ]
+            },
+            {
+                type: "השלמת משפט פתגם",
+                question: "Complete the proverb: \"You reap what you ________.\"",
+                options: [
+                    { text: "sow", isCorrect: true, rationale: "כל הכבוד! sow פירושו לזרוע. 'מה שאתה זורע, אתה קוצר' – התוצאות מגיעות לפי רמת ההשקעה." },
+                    { text: "eat", isCorrect: false, rationale: "לא אוכלים את מה שקוצרים לפני שזורעים אותו ובטח לא בפתגם המקורי." },
+                    { text: "buy", isCorrect: false, rationale: "אין קשר לקנייה, הפתגם מגיע מעולם החקלאות." },
+                    { text: "see", isCorrect: false, rationale: "המילה היא sow (לזרוע)." }
+                ]
+            },
+            {
+                type: "התאמת סיטואציה",
+                context: "רועי רוצה לרוץ מרתון של 42 קילומטרים. הוא פחד שזה קשה מדי, אבל אבא שלו אמר לו: 'אל תפחד, פשוט תתחיל בריצה קלה של קילומטר אחד היום'.",
+                question: "איזה פתגם אבא של רועי מזכיר לו?",
+                options: [
+                    { text: "A journey of a thousand miles begins with a single step", isCorrect: true, rationale: "מעולה! מסע של אלף מייל מתחיל בצעד אחד. הדרך להישג גדול מתחילה בפעולה קטנה ראשונה." },
+                    { text: "Better late than never", isCorrect: false, rationale: "רועי לא מאחר, הוא פשוט חושש להתחיל." },
+                    { text: "Every mistake is a lesson", isCorrect: false, rationale: "רועי עדיין לא עשה טעויות, הוא רק בתחילת הדרך." },
+                    { text: "Rome wasn't built in a day", isCorrect: false, rationale: "הגיוני, אך הפתגם על 'מסע שמתחיל בצעד אחד' מתאים במדויק לעצה להתחיל בקילומטר ראשון." }
+                ]
+            },
+            {
+                type: "השלמת משפט פתגם",
+                question: "Complete the proverb: \"Honesty is the best ________.\"",
+                options: [
+                    { text: "policy", isCorrect: true, rationale: "נכון מאוד! policy היא מדיניות. 'היושר הוא המדיניות הטובה ביותר' – תמיד כדאי לומר את האמת." },
+                    { text: "game", isCorrect: false, rationale: "יושר אינו משחק (game) בפתגם הזה." },
+                    { text: "choice", isCorrect: false, rationale: "בחירה (choice) נשמע הגיוני, אך המילה המקורית בפתגם ההיסטורי היא policy." },
+                    { text: "friend", isCorrect: false, rationale: "המילה היא policy." }
+                ]
+            },
+            {
+                type: "תרגום משפט",
+                question: "What is the English version of: \"מעשים מדברים חזק יותר ממילים\"?",
+                options: [
+                    { text: "Actions speak louder than words", isCorrect: true, rationale: "מעולה! זהו הפתגם המדויק. המעשים שלנו מראים מי אנחנו באמת, הרבה יותר מהבטחות ודיבורים." },
+                    { text: "Do things, do not talk", isCorrect: false, rationale: "זהו תרגום חופשי בלבד, לא הפתגם הרשמי באנגלית." },
+                    { text: "Speak quietly and do a lot", isCorrect: false, rationale: "זהו משפט יפה, אך לא הפתגם המקורי." },
+                    { text: "Words can be very loud", isCorrect: false, rationale: "זה הפוך ממשמעות הפתגם המקורי." }
+                ]
+            }
+        ];
+
+        let questions = []; // Active gameplay questions subset
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let answered = false;
+        let gameLengthSetting = 5; // default quick game
+        let autoAdvanceEnabled = true;
+        let autoAdvanceTimeout = null;
+        let countdownInterval = null;
+
+        // Shuffle function (Fisher-Yates) to randomly reorder array elements
+        function shuffleArray(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        function setGameLength(length) {
+            gameLengthSetting = length;
+            const btn5 = document.getElementById('length-5-btn');
+            const btn10 = document.getElementById('length-10-btn');
+            
+            if (length === 5) {
+                btn5.className = "w-full py-3 rounded-xl font-bold border-2 border-indigo-500 bg-indigo-50 text-indigo-700 transition-all text-center";
+                btn10.className = "w-full py-3 rounded-xl font-bold border-2 border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition-all text-center";
+            } else {
+                btn10.className = "w-full py-3 rounded-xl font-bold border-2 border-indigo-500 bg-indigo-50 text-indigo-700 transition-all text-center";
+                btn5.className = "w-full py-3 rounded-xl font-bold border-2 border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition-all text-center";
+            }
+        }
+
+        function startGame() {
+            autoAdvanceEnabled = document.getElementById('auto-advance-check').checked;
+            
+            // Randomly select specified number of questions for this session
+            questions = shuffleArray(rawQuestions).slice(0, gameLengthSetting);
+            
+            document.getElementById('welcome-screen').classList.add('hidden');
+            document.getElementById('quiz-area').classList.remove('hidden');
+            
+            initQuiz();
+        }
+
+        function initQuiz() {
+            currentQuestionIndex = 0;
+            score = 0;
+            answered = false;
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            // Reset state
+            answered = false;
+            if (autoAdvanceTimeout) clearTimeout(autoAdvanceTimeout);
+            if (countdownInterval) clearInterval(countdownInterval);
+            
+            const q = questions[currentQuestionIndex];
+            const maxScoreValue = questions.length * 10;
+            
+            // Progress Header and Bar
+            document.getElementById('question-counter').textContent = `שאלה ${currentQuestionIndex + 1} מתוך ${questions.length}`;
+            document.getElementById('score-display').innerHTML = `<i class="fa-solid fa-star text-amber-500 ml-1"></i> ניקוד: ${score} / ${maxScoreValue}`;
+            document.getElementById('progress-bar').style.width = `${((currentQuestionIndex + 1) / questions.length) * 100}%`;
+            
+            // Task Type Badge
+            document.getElementById('question-type-badge').textContent = q.type;
+            
+            // Context display (for scenario-based questions)
+            const contextContainer = document.getElementById('context-container');
+            if (q.context) {
+                contextContainer.classList.remove('hidden');
+                document.getElementById('context-text').textContent = q.context;
+            } else {
+                contextContainer.classList.add('hidden');
+            }
+            
+            // Main Question
+            document.getElementById('question-text').textContent = q.question;
+            
+            // Options loading with shuffle
+            const optContainer = document.getElementById('options-container');
+            optContainer.innerHTML = '';
+            
+            const shuffledOptions = shuffleArray(q.options);
+            
+            shuffledOptions.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "w-full text-right p-4 rounded-2xl bg-slate-50 hover:bg-indigo-50/50 border border-slate-200 text-lg transition-all flex items-center justify-between group shadow-sm";
+                btn.innerHTML = `
+                    <span class="text-slate-800 font-semibold" dir="auto">${opt.text}</span>
+                    <span class="text-slate-300 group-hover:text-indigo-500 transition-colors text-xl"><i class="fa-regular fa-circle"></i></span>
+                `;
+                btn.onclick = () => selectOption(opt, btn, shuffledOptions);
+                optContainer.appendChild(btn);
+            });
+            
+            // Hide Feedback Box & Next Button
+            document.getElementById('feedback-box').className = "hidden";
+            document.getElementById('next-btn').className = "hidden";
+        }
+
+        function selectOption(selectedOpt, buttonElement, currentShuffledList) {
+            if (answered) return;
+            answered = true;
+            
+            const buttons = document.getElementById('options-container').children;
+            const maxScoreValue = questions.length * 10;
+            
+            // Mark Correct / Incorrect Visuals
+            if (selectedOpt.isCorrect) {
+                score += 10;
+                buttonElement.className = "w-full text-right p-4 rounded-2xl bg-emerald-50 border-2 border-emerald-500 text-lg transition-all flex items-center justify-between text-emerald-900 font-bold shadow-md";
+                buttonElement.querySelector('i').className = "fa-solid fa-circle-check text-emerald-500 text-xl";
+                
+                showFeedback(true, "נכון מאוד! כל הכבוד 🎉", selectedOpt.rationale);
+            } else {
+                buttonElement.className = "w-full text-right p-4 rounded-2xl bg-rose-50 border-2 border-rose-500 text-lg transition-all flex items-center justify-between text-rose-900 font-bold shadow-md";
+                buttonElement.querySelector('i').className = "fa-solid fa-circle-xmark text-rose-500 text-xl";
+                
+                // Highlight the correct one inside the currently shuffled list
+                currentShuffledList.forEach((opt, idx) => {
+                    if (opt.isCorrect) {
+                        buttons[idx].className = "w-full text-right p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-lg transition-all flex items-center justify-between text-emerald-800";
+                        buttons[idx].querySelector('i').className = "fa-solid fa-circle-check text-emerald-500 text-xl";
+                    }
+                });
+                
+                showFeedback(false, "אופס, לא בדיוק 🧐", selectedOpt.rationale);
+            }
+            
+            document.getElementById('score-display').innerHTML = `<i class="fa-solid fa-star text-amber-500 ml-1"></i> ניקוד: ${score} / ${maxScoreValue}`;
+            
+            // Show Next Button
+            const nextBtn = document.getElementById('next-btn');
+            nextBtn.className = "bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-bold text-lg px-8 py-3.5 rounded-xl shadow-md transition-all flex items-center gap-2";
+            if (currentQuestionIndex === questions.length - 1) {
+                nextBtn.innerHTML = `לתוצאות הסופיות <i class="fa-solid fa-flag-checkered"></i>`;
+            } else {
+                nextBtn.innerHTML = `השאלה הבאה <i class="fa-solid fa-arrow-left"></i>`;
+            }
+            
+            // Handle Auto Advance timer
+            if (autoAdvanceEnabled) {
+                const countdownContainer = document.getElementById('countdown-container');
+                const countdownBar = document.getElementById('countdown-bar');
+                const countdownSecs = document.getElementById('countdown-seconds');
+                
+                countdownContainer.classList.remove('hidden');
+                countdownBar.style.width = '100%';
+                
+                // Trigger transition animation
+                setTimeout(() => {
+                    countdownBar.style.width = '0%';
+                }, 50);
+
+                let secondsLeft = 3;
+                countdownSecs.textContent = `${secondsLeft} שניות`;
+                
+                countdownInterval = setInterval(() => {
+                    secondsLeft--;
+                    if (secondsLeft >= 0) {
+                        countdownSecs.textContent = `${secondsLeft} שניות`;
+                    }
+                }, 1000);
+
+                autoAdvanceTimeout = setTimeout(() => {
+                    nextQuestion();
+                }, 3100);
+            } else {
+                // If auto-advance is disabled, let the manual next-button show
+                nextBtn.classList.remove('hidden');
+            }
+        }
+
+        function showFeedback(isCorrect, title, desc) {
+            const fBox = document.getElementById('feedback-box');
+            const fIcon = document.getElementById('feedback-icon');
+            const fTitle = document.getElementById('feedback-title');
+            const fDesc = document.getElementById('feedback-desc');
+            const countdownContainer = document.getElementById('countdown-container');
+            
+            countdownContainer.classList.add('hidden');
+            fBox.classList.remove('hidden');
+            if (isCorrect) {
+                fBox.className = "mt-8 p-5 rounded-2xl text-lg leading-relaxed border-2 border-emerald-200 bg-emerald-50/50 text-emerald-900";
+                fIcon.className = "fa-solid fa-circle-check text-emerald-500 text-2xl";
+            } else {
+                fBox.className = "mt-8 p-5 rounded-2xl text-lg leading-relaxed border-2 border-rose-200 bg-rose-50/50 text-rose-900";
+                fIcon.className = "fa-solid fa-circle-xmark text-rose-500 text-2xl";
+            }
+            fTitle.textContent = title;
+            fDesc.textContent = desc;
+        }
+
+        function nextQuestion() {
+            // Clean up any running timers
+            if (autoAdvanceTimeout) clearTimeout(autoAdvanceTimeout);
+            if (countdownInterval) clearInterval(countdownInterval);
+            
+            if (currentQuestionIndex < questions.length - 1) {
+                currentQuestionIndex++;
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            document.getElementById('quiz-area').classList.add('hidden');
+            document.getElementById('result-screen').classList.remove('hidden');
+            
+            const maxScoreValue = questions.length * 10;
+            document.getElementById('final-score').textContent = `${score} / ${maxScoreValue}`;
+            
+            const comment = document.getElementById('score-comment');
+            const percent = (score / maxScoreValue) * 100;
+            
+            if (percent === 100) {
+                comment.textContent = "🏆 מושלם! אתם מאסטרים אמיתיים בפתגמים באנגלית!";
+            } else if (percent >= 80) {
+                comment.textContent = "🌟 מצוין! שליטה מעולה בפתגמים ובמשמעות שלהם!";
+            } else if (percent >= 50) {
+                comment.textContent = "👍 עבודה טובה! עוד קצת חזרה ותדעו הכל בצורה מושלמת.";
+            } else {
+                comment.textContent = "📚 כדאי לעבור שוב על רשימת הפתגמים ולנסות שוב!";
+            }
+        }
+
+        function restartQuiz() {
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('welcome-screen').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
